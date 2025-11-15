@@ -158,8 +158,7 @@ fun LunchTrayApp(
                 CheckoutScreen(
                     orderUiState = uiState,
                     onNextButtonClicked = {
-                        viewModel.resetOrder()
-                        navController.popBackStack(LunchTrayScreen.Start.name, false)
+                        cancelOrderAndNavigateToStart(viewModel, navController)
                     },
                     onCancelButtonClicked = {},
                     modifier = Modifier.fillMaxHeight()
@@ -167,4 +166,12 @@ fun LunchTrayApp(
             }
         }
     }
+}
+
+private fun cancelOrderAndNavigateToStart(
+    viewModel: OrderViewModel,
+    navController: NavController
+) {
+    viewModel.resetOrder()
+    navController.popBackStack(LunchTrayScreen.Start.name, false)
 }
