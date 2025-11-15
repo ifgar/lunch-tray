@@ -116,7 +116,7 @@ fun LunchTrayApp(
 
             composable(route = LunchTrayScreen.Start.name) {
                 StartOrderScreen(
-                    onStartOrderButtonClicked = {},
+                    onStartOrderButtonClicked = { navController.navigate(LunchTrayScreen.Entree.name) },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(dimensionResource(R.dimen.padding_medium))
@@ -128,7 +128,7 @@ fun LunchTrayApp(
                 EntreeMenuScreen(
                     options = DataSource.entreeMenuItems,
                     onCancelButtonClicked = {},
-                    onNextButtonClicked = {},
+                    onNextButtonClicked = { navController.navigate(LunchTrayScreen.Side.name) },
                     onSelectionChanged = {},
                     modifier = Modifier.fillMaxHeight()
                 )
@@ -138,7 +138,7 @@ fun LunchTrayApp(
                 SideDishMenuScreen(
                     options = DataSource.sideDishMenuItems,
                     onCancelButtonClicked = {},
-                    onNextButtonClicked = {},
+                    onNextButtonClicked = { navController.navigate(LunchTrayScreen.Accompaniment.name) },
                     onSelectionChanged = {},
                     modifier = Modifier.fillMaxHeight()
                 )
@@ -148,7 +148,7 @@ fun LunchTrayApp(
                 AccompanimentMenuScreen(
                     options = DataSource.accompanimentMenuItems,
                     onCancelButtonClicked = {},
-                    onNextButtonClicked = {},
+                    onNextButtonClicked = { navController.navigate(LunchTrayScreen.Checkout.name) },
                     onSelectionChanged = {},
                     modifier = Modifier.fillMaxHeight()
                 )
@@ -157,7 +157,10 @@ fun LunchTrayApp(
             composable(route = LunchTrayScreen.Checkout.name) {
                 CheckoutScreen(
                     orderUiState = uiState,
-                    onNextButtonClicked = {},
+                    onNextButtonClicked = {
+                        viewModel.resetOrder()
+                        navController.popBackStack(LunchTrayScreen.Start.name, false)
+                    },
                     onCancelButtonClicked = {},
                     modifier = Modifier.fillMaxHeight()
                 )
