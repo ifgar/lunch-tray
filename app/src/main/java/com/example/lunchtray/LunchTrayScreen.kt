@@ -44,7 +44,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.lunchtray.datasource.DataSource
-import com.example.lunchtray.model.OrderUiState
 import com.example.lunchtray.ui.AccompanimentMenuScreen
 import com.example.lunchtray.ui.CheckoutScreen
 import com.example.lunchtray.ui.EntreeMenuScreen
@@ -135,7 +134,9 @@ fun LunchTrayApp(
                     },
                     onNextButtonClicked = { navController.navigate(LunchTrayScreen.Side.name) },
                     onSelectionChanged = { viewModel.updateEntree(it) },
-                    modifier = Modifier.fillMaxHeight()
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(dimensionResource(R.dimen.padding_medium))
                 )
             }
 
@@ -150,7 +151,9 @@ fun LunchTrayApp(
                     },
                     onNextButtonClicked = { navController.navigate(LunchTrayScreen.Accompaniment.name) },
                     onSelectionChanged = { viewModel.updateSideDish(it) },
-                    modifier = Modifier.fillMaxHeight()
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(dimensionResource(R.dimen.padding_medium))
                 )
             }
 
@@ -165,7 +168,9 @@ fun LunchTrayApp(
                     },
                     onNextButtonClicked = { navController.navigate(LunchTrayScreen.Checkout.name) },
                     onSelectionChanged = { viewModel.updateAccompaniment(it) },
-                    modifier = Modifier.fillMaxHeight()
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(dimensionResource(R.dimen.padding_medium))
                 )
             }
 
@@ -184,7 +189,9 @@ fun LunchTrayApp(
                             navController
                         )
                     },
-                    modifier = Modifier.fillMaxHeight()
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .padding(dimensionResource(R.dimen.padding_medium))
                 )
             }
         }
@@ -193,7 +200,7 @@ fun LunchTrayApp(
 
 private fun cancelOrderAndNavigateToStart(
     viewModel: OrderViewModel,
-    navController: NavController
+    navController: NavHostController
 ) {
     viewModel.resetOrder()
     navController.popBackStack(LunchTrayScreen.Start.name, false)
