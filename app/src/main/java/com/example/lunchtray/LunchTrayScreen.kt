@@ -127,9 +127,14 @@ fun LunchTrayApp(
                 val context = LocalContext.current
                 EntreeMenuScreen(
                     options = DataSource.entreeMenuItems,
-                    onCancelButtonClicked = {},
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart(
+                            viewModel,
+                            navController
+                        )
+                    },
                     onNextButtonClicked = { navController.navigate(LunchTrayScreen.Side.name) },
-                    onSelectionChanged = {},
+                    onSelectionChanged = { viewModel.updateEntree(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
@@ -137,9 +142,14 @@ fun LunchTrayApp(
             composable(route = LunchTrayScreen.Side.name) {
                 SideDishMenuScreen(
                     options = DataSource.sideDishMenuItems,
-                    onCancelButtonClicked = {},
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart(
+                            viewModel,
+                            navController
+                        )
+                    },
                     onNextButtonClicked = { navController.navigate(LunchTrayScreen.Accompaniment.name) },
-                    onSelectionChanged = {},
+                    onSelectionChanged = { viewModel.updateSideDish(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
@@ -147,9 +157,14 @@ fun LunchTrayApp(
             composable(route = LunchTrayScreen.Accompaniment.name) {
                 AccompanimentMenuScreen(
                     options = DataSource.accompanimentMenuItems,
-                    onCancelButtonClicked = {},
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart(
+                            viewModel,
+                            navController
+                        )
+                    },
                     onNextButtonClicked = { navController.navigate(LunchTrayScreen.Checkout.name) },
-                    onSelectionChanged = {},
+                    onSelectionChanged = { viewModel.updateAccompaniment(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
@@ -158,9 +173,17 @@ fun LunchTrayApp(
                 CheckoutScreen(
                     orderUiState = uiState,
                     onNextButtonClicked = {
-                        cancelOrderAndNavigateToStart(viewModel, navController)
+                        cancelOrderAndNavigateToStart(
+                            viewModel,
+                            navController
+                        )
                     },
-                    onCancelButtonClicked = {},
+                    onCancelButtonClicked = {
+                        cancelOrderAndNavigateToStart(
+                            viewModel,
+                            navController
+                        )
+                    },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
